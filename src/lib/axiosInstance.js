@@ -1,6 +1,12 @@
 import axios from "axios";
 
-const configuredApiUrl = import.meta.env?.VITE_API_URL || "http://localhost:8080/api/v1";
+// Production always uses the live API; local dev uses the local server.
+// VITE_API_URL, if set, still overrides both.
+const configuredApiUrl =
+  import.meta.env?.VITE_API_URL ||
+  (import.meta.env?.PROD
+    ? "https://api.shubhakalyana.com/api/v1"
+    : "http://localhost:8080/api/v1");
 
 export const API_BASE_URL = configuredApiUrl.replace(/\/+$/, "");
 export const API_ORIGIN = API_BASE_URL.replace(/\/api\/v1\/?$/, "");
