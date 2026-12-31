@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', sans-serif;
+  --font-yeseva: 'Yeseva One', serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@keyframes navbar-membership-track {
+  0%,
+  41% {
+    transform: translateY(0%);
+  }
+  50%,
+  91% {
+    transform: translateY(-33.333%);
+  }
+  100% {
+    transform: translateY(-66.666%);
+  }
+}
+
+.navbar-membership-track {
+  animation: navbar-membership-track 5.6s ease-in-out infinite;
+}
+
+@keyframes navbar-membership-shine {
+  0% {
+    left: -45%;
+  }
+  60%,
+  100% {
+    left: 115%;
+  }
+}
+
+.navbar-membership-shine {
+  animation: navbar-membership-shine 3.8s ease-in-out infinite;
+}
